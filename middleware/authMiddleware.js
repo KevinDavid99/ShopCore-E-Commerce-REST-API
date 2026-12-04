@@ -5,6 +5,10 @@ import User from '../models/userModel.js'
 import catchAsync from '../utils/catchAsync.js'
 import AppError from '../utils/appError.js'
 
+
+//This checks whether the user is authenticated.
+//It looks for the JWT in the Authorization header, verifies it, and identifies the user
+//If the user isn't authenticated, the request is rejected
 export const protect = catchAsync(async (req, res, next) => {
 
     // This checks if the token exists in the request header
@@ -42,7 +46,9 @@ export const protect = catchAsync(async (req, res, next) => {
     next()
 })
 
-
+//This checks the authenticated user's role
+//If the user's role is customer, they are rejected
+//If the user's role is admin, the request proceeds to the controller
 export const restrictTo = (...roles) => {
     return (req, res, next) => {
   

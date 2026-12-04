@@ -25,7 +25,7 @@ const orderItemSchema = new mongoose.Schema({
         required: true,
         min: 1
     }
-});
+})
 
 
 //this describes the complete order
@@ -56,6 +56,21 @@ const orderSchema = new mongoose.Schema({
         default: 'Pending'
     },
 
+    //FOR PAYMENT
+    paymentStatus: {
+        type: String,
+        enum: ['Pending', 'Paid', 'Failed', 'Refunded'],
+        default: 'Pending'
+    },
+    paymentReference: {
+        type: String,
+        unique: true,
+        sparse: true
+    },
+    paidAt: {
+        type: Date
+    },
+    
     createdAt: {
         type: Date,
         default: Date.now

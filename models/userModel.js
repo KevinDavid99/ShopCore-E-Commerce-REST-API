@@ -27,6 +27,17 @@ const userSchema =
     passwordConfirm: {
       type: String,
       required: [true, 'Please confirm your password'],
+      
+    },
+
+    resetPasswordToken: {
+      type: String,
+      select: false
+    },
+    
+    resetPasswordExpires: {
+      type: Date,
+      select: false
     },
 
     role: {
